@@ -4,13 +4,18 @@ import { useEffect, useState } from 'react'
 import { X, ArrowRight, Target, Eye, Shield, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useThaiData } from '@/lib/thai-context'
-import { valuesData } from '@/lib/data'
-
 interface ValueModalProps {
     isOpen: boolean
     onClose: () => void
     onContact: () => void
-    value: (typeof valuesData)[0] | null
+    value: {
+        title: string
+        word: string
+        description: string
+        details: string
+        icon: string
+        color: string
+    } | null
 }
 
 const icons = {
@@ -130,7 +135,7 @@ export function ValueModal({ isOpen, onClose, onContact, value }: ValueModalProp
                             )}>
                                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                                 <h3 className="text-[11px] font-bold tracking-[0.3em] uppercase">
-                                    {isThai ? 'ข้อมูลเบื้องต้น' : 'Descrizione'}
+                                    {isThai ? 'ข้อมูลเบื้องต้น' : 'DESCRIZIONE'}
                                 </h3>
                             </div>
                             <p className={cn(
@@ -152,7 +157,7 @@ export function ValueModal({ isOpen, onClose, onContact, value }: ValueModalProp
                             )}>
                                 <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
                                 <h3 className="text-[11px] font-bold tracking-[0.3em] uppercase">
-                                    {isThai ? 'รายละเอียด' : 'Dettagli'}
+                                    {isThai ? 'รายละเอียด' : 'DETTAGLI'}
                                 </h3>
                             </div>
                             <p className={cn(

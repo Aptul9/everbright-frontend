@@ -1,8 +1,8 @@
 'use client'
 
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react'
-import { servicesData, projectsData } from './data'
-import { thaiServicesData, thaiProjectsData } from './thai-data'
+import { servicesData, projectsData, valuesData } from './data'
+import { thaiServicesData, thaiProjectsData, thaiValuesData } from './thai-data'
 
 export interface Track {
   id: number
@@ -15,6 +15,7 @@ export interface ThaiContextType {
   setIsThai: (v: boolean) => void
   services: typeof servicesData
   projects: typeof projectsData
+  values: typeof valuesData
   labels: {
     services: string
     projects: string
@@ -418,6 +419,7 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
     setIsThai,
     services: isThai ? thaiServicesData : servicesData,
     projects: isThai ? thaiProjectsData : projectsData,
+    values: isThai ? thaiValuesData : valuesData,
     labels: isThai
       ? {
         services: 'บริการของเรา',
