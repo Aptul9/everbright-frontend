@@ -33,6 +33,7 @@ export function MobileMenu({ isOpen, onClose, onContactClick, onScroll }: Mobile
         {[
           { name: labels.services, id: '#servizi' },
           { name: labels.projects, id: '#progetti' },
+          { name: labels.values, id: '#values' },
           { name: isThai ? 'บริษัท' : 'AZIENDA', id: '#azienda' },
         ].map((link) => (
           <a

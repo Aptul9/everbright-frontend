@@ -18,6 +18,7 @@ export interface ThaiContextType {
   labels: {
     services: string
     projects: string
+    values: string
     contact: string
     details: string
     send: string
@@ -421,6 +422,7 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
       ? {
         services: 'บริการของเรา',
         projects: 'โครงการของเรา',
+        values: 'ค่านิยม',
         contact: 'ติดต่อเรา',
         details: 'รายละเอียด',
         send: 'ส่งข้อความ',
@@ -428,6 +430,7 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
       : {
         services: 'SERVIZI',
         projects: 'PROGETTI',
+        values: 'VALORI',
         contact: 'CONTATTACI',
         details: 'DETTAGLI',
         send: 'INVIA MESSAGGIO',

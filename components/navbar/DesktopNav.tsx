@@ -10,11 +10,12 @@ export function DesktopNav({ onScroll }: DesktopNavProps) {
   const { labels, isThai } = useThaiData()
 
   return (
-    <nav className="relative z-10 hidden md:flex flex-1 items-center justify-center px-4">
+    <nav className="relative z-10 hidden md:flex flex-1 items-center justify-center pl-24 pr-4">
       <div className="flex items-center gap-12 lg:gap-16 xl:gap-24">
         {[
           { name: labels.services, id: '#servizi' },
           { name: labels.projects, id: '#progetti' },
+          { name: labels.values, id: '#values' },
           { name: isThai ? 'บริษัท' : 'AZIENDA', id: '#azienda' },
         ].map((link) => (
           <a

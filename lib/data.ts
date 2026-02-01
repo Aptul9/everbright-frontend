@@ -206,3 +206,42 @@ export const projectsData = [
     },
   },
 ]
+
+export const valuesData = [
+  {
+    title: 'Mission',
+    word: 'MISSION',
+    description: "La nostra missione è guidare l'innovazione tecnologica con integrità e passione.",
+    details:
+      "Ci impegniamo a fornire soluzioni software all'avanguardia che risolvano problemi reali e creino valore duraturo per i nostri clienti. La nostra missione è democratizzare l'accesso alle tecnologie più avanzate, permettendo ad ogni azienda di eccellere nell'era digitale.",
+    icon: 'Target',
+    color: 'from-cyan-500 to-blue-500',
+  },
+  {
+    title: 'Vision',
+    word: 'VISION',
+    description: 'Immaginiamo un futuro in cui la tecnologia sia il catalizzatore di un progresso sostenibile.',
+    details:
+      'Vogliamo essere il partner di riferimento per le aziende che aspirano a trasformare il proprio settore. La nostra visione è costruire un ecosistema digitale interconnesso, sicuro e umano-centrico, dove l\'innovazione serva a migliorare la vita delle persone.',
+    icon: 'Eye',
+    color: 'from-purple-500 to-pink-500',
+  },
+  {
+    title: 'Valori',
+    word: 'VALORI',
+    description: 'Etica, Eccellenza e Trasparenza sono i pilastri del nostro operato quotidiano.',
+    details:
+      'Non scendiamo a compromessi sulla qualità. Crediamo nella collaborazione aperta, nel rispetto reciproco e nel miglioramento continuo. Ogni linea di codice che scriviamo riflette il nostro impegno verso l\'eccellenza tecnica e l\'etica professionale.',
+    icon: 'Shield',
+    color: 'from-amber-500 to-orange-500',
+  },
+  {
+    title: 'Obiettivi',
+    word: 'GOALS',
+    description: 'Puntiamo a risultati tangibili che accelerino il successo dei nostri partner.',
+    details:
+      'I nostri obiettivi sono chiari: massima affidabilità, scalabilità senza limiti e innovazione costante. Misuriamo il nostro successo attraverso il successo dei nostri clienti, lavorando instancabilmente per superare ogni aspettativa.',
+    icon: 'Sparkles',
+    color: 'from-green-500 to-emerald-500',
+  },
+]
