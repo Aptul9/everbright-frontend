@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
 import { useThaiData } from '@/lib/thai-context'
 import { ValueModal } from './ValueModal'
@@ -13,6 +13,14 @@ export function Values() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isContactOpen, setIsContactOpen] = useState(false)
   const prefersReducedMotion = useReducedMotion()
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -27,77 +35,80 @@ export function Values() {
   })
 
   // Animation ranges:
-  // 0.0 - 0.4: Convergence (Coming from corners to center)
-  // 0.4 - 0.6: Stay (Centered)
-  // 0.6 - 1.0: Divergence (Moving back to corners/outside)
+  // Desktop: converge 0-0.4, stay 0.4-0.6, diverge 0.6-1.0
+  // Mobile:  converge 0-0.6, stay 0.6-0.85, diverge 0.85-1.0 (slow in, fast out)
+  const c = isMobile ? 0.45 : 0.4 // converge end
+  const s = isMobile ? 0.8 : 0.6 // stay end
 
   // X Positions (static when reduced motion preferred)
   const x1 = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? ['0%', '0%', '0%', '0%'] : ['-150%', '0%', '0%', '-150%']
   )
   const x2 = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? ['0%', '0%', '0%', '0%'] : ['150%', '0%', '0%', '150%']
   )
   const x3 = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? ['0%', '0%', '0%', '0%'] : ['-150%', '0%', '0%', '-150%']
   )
   const x4 = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? ['0%', '0%', '0%', '0%'] : ['150%', '0%', '0%', '150%']
   )
 
   // Y Positions
   const y1 = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? ['0%', '0%', '0%', '0%'] : ['-150%', '0%', '0%', '-150%']
   )
   const y2 = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? ['0%', '0%', '0%', '0%'] : ['-150%', '0%', '0%', '-150%']
   )
   const y3 = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? ['0%', '0%', '0%', '0%'] : ['150%', '0%', '0%', '150%']
   )
   const y4 = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? ['0%', '0%', '0%', '0%'] : ['150%', '0%', '0%', '150%']
   )
 
-  // Opacity: Full when reduced motion preferred
+  // Opacity
+  const oFadeIn = isMobile ? 0.3 : 0.2
+  const oFadeOut = isMobile ? 0.9 : 0.8
   const blockOpacity = useTransform(
     smoothProgress,
-    [0, 0.2, 0.4, 0.6, 0.8, 1],
+    [0, oFadeIn, c, s, oFadeOut, 1],
     prefersReducedMotion ? [1, 1, 1, 1, 1, 1] : [0, 0.3, 1, 1, 0.3, 0]
   )
 
-  // Scale: Normal when reduced motion preferred
+  // Scale
   const blockScale = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? [1, 1, 1, 1] : [0.5, 1, 1, 0.5]
   )
 
   // Title animation
   const titleOpacity = useTransform(
     smoothProgress,
-    [0, 0.2, 0.8, 1],
+    [0, oFadeIn, oFadeOut, 1],
     prefersReducedMotion ? [1, 1, 1, 1] : [1, 0.1, 0.1, 1]
   )
   const titleScale = useTransform(
     smoothProgress,
-    [0, 0.4, 0.6, 1],
+    [0, c, s, 1],
     prefersReducedMotion ? [1, 1, 1, 1] : [1, 0.8, 0.8, 1]
   )
 
@@ -116,8 +127,8 @@ export function Values() {
   }
 
   return (
-    <section ref={containerRef} className="relative h-[125vh] md:h-[180vh] bg-black" id="values">
-      <div className="sticky top-0 h-screen w-full flex items-start pt-24 md:items-center md:pt-0 justify-center overflow-hidden">
+    <section ref={containerRef} className="relative h-[140vh] md:h-[180vh] bg-black" id="values">
+      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
         {/* Title Section - Fades out as blocks converge */}
         <motion.div
           style={{ opacity: titleOpacity, scale: titleScale }}
