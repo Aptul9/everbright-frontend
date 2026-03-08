@@ -38,9 +38,11 @@ export function Navbar() {
         <div
           onTouchStart={() => setIsTouched(true)}
           onTouchEnd={() => setIsTouched(false)}
-          className={`max-w-7xl mx-auto h-16 pointer-events-auto flex justify-between items-center px-4 md:px-8 bg-[#121212]/98 backdrop-blur-2xl border border-white/20 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-500 hover:border-cyan-400/30 hover:scale-[1.02] group/nav relative overflow-hidden ${isTouched ? 'scale-[1.02] border-cyan-400/30' : ''}`}
+          className={`max-w-7xl mx-auto h-16 pointer-events-auto flex justify-between items-center px-4 md:px-8 bg-[#121212]/98 backdrop-blur-2xl border border-white/20 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-500 hover:border-cyan-400/30 hover:scale-[1.02] group/nav relative ${isTouched ? 'scale-[1.02] border-cyan-400/30' : ''}`}
         >
-          <div className="absolute inset-0 -translate-x-full group-hover/nav:translate-x-full duration-[1.5s] ease-in-out bg-linear-to-r from-transparent via-white/10 to-transparent z-0 pointer-events-none" />
+          <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none z-0">
+            <div className="-translate-x-full group-hover/nav:translate-x-full duration-[1.5s] ease-in-out bg-linear-to-r from-transparent via-white/10 to-transparent w-full h-full" />
+          </div>
 
           <NavbarLogo />
           <DesktopNav onScroll={handleScroll} />
@@ -53,13 +55,18 @@ export function Navbar() {
             <div className="md:hidden flex items-center">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="w-6 h-4 flex flex-col justify-between cursor-pointer group/mobile focus:outline-none"
+                aria-label={isMobileMenuOpen ? 'Chiudi menu' : 'Apri menu'}
+                aria-expanded={isMobileMenuOpen}
+                className="min-w-[44px] min-h-[44px] flex flex-col justify-center items-center gap-[5px] cursor-pointer group/mobile focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-lg outline-none"
               >
                 <span
-                  className={`w-full h-0.5 bg-white rounded-full transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-1.5' : 'group-hover/mobile:bg-cyan-400'}`}
+                  className={`w-[18px] h-[2px] bg-white rounded-full transition-all duration-300 origin-center ${isMobileMenuOpen ? 'rotate-45 translate-y-[7px]' : 'group-hover/mobile:bg-cyan-400'}`}
                 />
                 <span
-                  className={`w-2/3 h-0.5 bg-white rounded-full self-end transition-all duration-300 ${isMobileMenuOpen ? 'w-full -rotate-45 -translate-y-2 bg-cyan-400' : 'group-hover/mobile:bg-cyan-400 group-hover/mobile:w-full'}`}
+                  className={`w-[18px] h-[2px] bg-white rounded-full transition-all duration-300 origin-center ${isMobileMenuOpen ? 'opacity-0 scale-0' : 'group-hover/mobile:bg-cyan-400'}`}
+                />
+                <span
+                  className={`w-[18px] h-[2px] bg-white rounded-full transition-all duration-300 origin-center ${isMobileMenuOpen ? '-rotate-45 -translate-y-[7px]' : 'group-hover/mobile:bg-cyan-400'}`}
                 />
               </button>
             </div>

@@ -129,12 +129,14 @@ export function ContactForm({ onSuccess, triggerAnimation }: ContactFormProps) {
       ))}
 
       <div className="relative pt-2">
-        {submitStatus === 'error' && (
-          <div className="absolute -top-4 left-0 right-0 flex justify-center items-center gap-2 text-red-500 text-[10px] font-bold uppercase tracking-widest animate-in fade-in slide-in-from-bottom-2">
-            <AlertCircle size={12} />
-            {isThai ? 'เกิดข้อผิดพลาดในการส่ง กรุณาลองใหม่' : "Errore nell'invio. Riprova."}
-          </div>
-        )}
+        <div role="alert" aria-live="assertive" className="absolute -top-4 left-0 right-0">
+          {submitStatus === 'error' && (
+            <div className="flex justify-center items-center gap-2 text-red-500 text-[10px] font-bold uppercase tracking-widest animate-in fade-in slide-in-from-bottom-2">
+              <AlertCircle size={12} />
+              {isThai ? 'เกิดข้อผิดพลาดในการส่ง กรุณาลองใหม่' : "Errore nell'invio. Riprova."}
+            </div>
+          )}
+        </div>
 
         <Button
           type="submit"

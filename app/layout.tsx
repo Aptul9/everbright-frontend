@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Inter } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/navbar/Navbar'
 import { ThaiProvider } from '@/lib/thai-context'
+import { LangUpdater } from '@/components/LangUpdater'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -35,11 +36,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="it" className="dark">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased bg-background text-foreground`}
       >
         <ThaiProvider>
+          <LangUpdater />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-cyan-400 focus:text-black focus:rounded-lg focus:font-bold focus:text-sm"
+          >
+            Vai al contenuto principale
+          </a>
           <Navbar />
           {children}
         </ThaiProvider>

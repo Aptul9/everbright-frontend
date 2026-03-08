@@ -10,7 +10,7 @@ import { ThaiMusicPlayer } from '@/components/effects/ThaiMusicPlayer'
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-black selection:bg-cyan-500/30">
+    <main id="main-content" className="relative min-h-screen bg-black selection:bg-cyan-500/30">
       <div className="fixed inset-0 z-5 pointer-events-none">
         <StarField />
       </div>

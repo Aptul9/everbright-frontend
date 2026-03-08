@@ -46,6 +46,9 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
       className={`fixed inset-0 z-100 flex justify-center items-start md:items-center p-4 sm:p-6 overflow-y-auto transition-all duration-500 ${
         isOpen
           ? 'bg-black/40 backdrop-blur-md opacity-100'
@@ -65,7 +68,8 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
 
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors z-20"
+          aria-label="Chiudi"
+          className="absolute top-6 right-6 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-400 hover:text-white transition-colors z-20 rounded-full focus-visible:ring-2 focus-visible:ring-cyan-400 outline-none"
         >
           <X size={24} />
         </button>

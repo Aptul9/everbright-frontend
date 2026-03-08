@@ -28,6 +28,8 @@ export const ShineInput = ({
   disabled,
 }: ShineInputProps) => {
   const hasError = errors.includes(name)
+  const inputId = `field-${name}`
+  const errorId = `error-${name}`
 
   const getErrorMessage = () => {
     if (!hasError) return ''
@@ -44,7 +46,8 @@ export const ShineInput = ({
     >
       <div className="flex justify-between items-end px-2">
         <label
-          className={`block text-[10px] md:text-xs font-bold uppercase tracking-widest transition-all duration-300 origin-left 
+          htmlFor={inputId}
+          className={`block text-[10px] md:text-xs font-bold uppercase tracking-widest transition-all duration-300 origin-left
                     ${
                       hasError
                         ? 'text-red-500 scale-105 group-hover/field:text-cyan-400 group-focus-within/field:text-cyan-400'
@@ -54,15 +57,18 @@ export const ShineInput = ({
           {label} {['nome', 'cognome', 'email'].includes(name) && '*'}
         </label>
 
-        {hasError && (
-          <span className="text-[10px] font-bold text-red-500 uppercase tracking-tighter animate-in fade-in slide-in-from-right-2 duration-300 group-hover/field:text-cyan-400 group-focus-within/field:text-cyan-400 transition-colors">
-            {getErrorMessage()}
-          </span>
-        )}
+        <span
+          id={errorId}
+          role="alert"
+          aria-live="polite"
+          className={`text-[10px] font-bold text-red-500 uppercase tracking-tighter transition-colors duration-300 group-hover/field:text-cyan-400 group-focus-within/field:text-cyan-400 ${hasError ? 'animate-in fade-in slide-in-from-right-2' : ''}`}
+        >
+          {hasError ? getErrorMessage() : ''}
+        </span>
       </div>
 
       <div
-        className={`relative w-full overflow-hidden rounded-xl md:rounded-2xl border transition-all duration-300 
+        className={`relative w-full overflow-hidden rounded-xl md:rounded-2xl border transition-all duration-300
                 ${
                   hasError
                     ? 'border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.4)] bg-red-500/20 group-hover/field:border-cyan-400/50 group-hover/field:bg-white/10 group-hover/field:shadow-[0_0_20px_rgba(34,211,238,0.2)] group-focus-within/field:border-cyan-400 group-focus-within/field:bg-white/10 group-focus-within/field:shadow-[0_0_20px_rgba(34,211,238,0.2)] group-hover/field:scale-[1.02] group-focus-within/field:scale-[1.02]'
@@ -73,18 +79,24 @@ export const ShineInput = ({
 
         {isTextArea ? (
           <textarea
+            id={inputId}
             rows={3}
             disabled={disabled}
-            className={`w-full bg-transparent px-3 py-2 md:px-4 md:py-3 text-sm md:text-base text-white placeholder:text-gray-600 focus:outline-none relative z-10 resize-none transition-colors duration-300 ${hasError ? 'placeholder:text-red-400/50 group-hover/field:placeholder:text-gray-600 group-focus-within/field:placeholder:text-gray-600' : ''}`}
+            aria-invalid={hasError}
+            aria-describedby={hasError ? errorId : undefined}
+            className={`w-full bg-transparent px-3 py-2 md:px-4 md:py-3 text-sm md:text-base text-white placeholder:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-inset relative z-10 resize-none transition-colors duration-300 rounded-xl md:rounded-2xl ${hasError ? 'placeholder:text-red-400/50 group-hover/field:placeholder:text-gray-600 group-focus-within/field:placeholder:text-gray-600' : ''}`}
             placeholder={placeholder}
             value={formData[name]}
             onChange={(e) => handleChange(name, e.target.value)}
           />
         ) : (
           <input
+            id={inputId}
             type={type}
             disabled={disabled}
-            className={`w-full bg-transparent px-3 py-2 md:px-4 md:py-3 text-sm md:text-base text-white placeholder:text-gray-600 focus:outline-none relative z-10 transition-colors duration-300 ${hasError ? 'placeholder:text-red-400/50 group-hover/field:placeholder:text-gray-600 group-focus-within/field:placeholder:text-gray-600' : ''}`}
+            aria-invalid={hasError}
+            aria-describedby={hasError ? errorId : undefined}
+            className={`w-full bg-transparent px-3 py-2 md:px-4 md:py-3 text-sm md:text-base text-white placeholder:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-inset relative z-10 transition-colors duration-300 rounded-xl md:rounded-2xl ${hasError ? 'placeholder:text-red-400/50 group-hover/field:placeholder:text-gray-600 group-focus-within/field:placeholder:text-gray-600' : ''}`}
             placeholder={placeholder}
             value={formData[name]}
             onChange={(e) => handleChange(name, e.target.value)}

@@ -222,7 +222,8 @@ export function ServiceModal({ isOpen, onClose, onContact, service }: ServiceMod
               'w-full mt-6 flex items-center justify-center gap-2 bg-white text-black py-4 rounded-xl font-bold tracking-wider uppercase transition-all duration-300 group/btn',
               'hover:bg-cyan-400 hover:scale-105',
               'active:scale-90 active:bg-cyan-500 active:shadow-[0_0_40px_rgba(34,211,238,0.8)]',
-              touchedElement === 'contact-btn' && 'bg-cyan-400 scale-105 shadow-[0_0_30px_rgba(34,211,238,0.5)]',
+              touchedElement === 'contact-btn' &&
+                'bg-cyan-400 scale-105 shadow-[0_0_30px_rgba(34,211,238,0.5)]',
               triggerShine && 'animate-button-glow'
             )}
           >

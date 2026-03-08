@@ -7,6 +7,11 @@ export function SpaceSunrise() {
   const [active, setActive] = useState(false)
 
   useEffect(() => {
+    // Skip entrance animation if reduced motion is preferred
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActive(true)
+      return
+    }
     const timer = setTimeout(() => {
       setActive(true)
     }, 2200)

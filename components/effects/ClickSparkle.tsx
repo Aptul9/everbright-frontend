@@ -13,6 +13,9 @@ export function ClickSparkle() {
   const [sparkles, setSparkles] = useState<Sparkle[]>([])
 
   useEffect(() => {
+    // Respect prefers-reduced-motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const handleClick = (e: MouseEvent) => {
       const newSparkle = {
         id: Date.now(),

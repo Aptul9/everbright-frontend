@@ -144,12 +144,12 @@ export function Services() {
           <button
             onClick={handlePrev}
             className={cn(
-              "absolute left-4 md:left-12 top-1/2 -translate-y-1/2 z-30 p-4 rounded-full transition-all duration-500 hidden md:flex items-center justify-center",
-              "border backdrop-blur-md",
+              'absolute left-4 md:left-12 top-1/2 -translate-y-1/2 z-30 p-4 rounded-full transition-all duration-500 hidden md:flex items-center justify-center',
+              'border backdrop-blur-md',
               isHoveringCard
-                ? "bg-white/10 border-white/40 text-white shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-                : "bg-black/50 border-white/10 text-white/50",
-              "hover:bg-cyan-400 hover:border-cyan-400 hover:text-black hover:scale-110 hover:shadow-[0_0_30px_rgba(34,211,238,0.8)]"
+                ? 'bg-white/10 border-white/40 text-white shadow-[0_0_20px_rgba(255,255,255,0.2)]'
+                : 'bg-black/50 border-white/10 text-white/50',
+              'hover:bg-cyan-400 hover:border-cyan-400 hover:text-black hover:scale-110 hover:shadow-[0_0_30px_rgba(34,211,238,0.8)]'
             )}
             aria-label="Previous slide"
           >
@@ -158,12 +158,12 @@ export function Services() {
           <button
             onClick={handleNext}
             className={cn(
-              "absolute right-4 md:right-12 top-1/2 -translate-y-1/2 z-30 p-4 rounded-full transition-all duration-500 hidden md:flex items-center justify-center",
-              "border backdrop-blur-md",
+              'absolute right-4 md:right-12 top-1/2 -translate-y-1/2 z-30 p-4 rounded-full transition-all duration-500 hidden md:flex items-center justify-center',
+              'border backdrop-blur-md',
               isHoveringCard
-                ? "bg-white/10 border-white/40 text-white shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-                : "bg-black/50 border-white/10 text-white/50",
-              "hover:bg-cyan-400 hover:border-cyan-400 hover:text-black hover:scale-110 hover:shadow-[0_0_30px_rgba(34,211,238,0.8)]"
+                ? 'bg-white/10 border-white/40 text-white shadow-[0_0_20px_rgba(255,255,255,0.2)]'
+                : 'bg-black/50 border-white/10 text-white/50',
+              'hover:bg-cyan-400 hover:border-cyan-400 hover:text-black hover:scale-110 hover:shadow-[0_0_30px_rgba(34,211,238,0.8)]'
             )}
             aria-label="Next slide"
           >

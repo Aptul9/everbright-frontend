@@ -40,12 +40,22 @@ export function StarField() {
   const lastScrollY = useRef(0)
 
   useEffect(() => {
+    // Respect prefers-reduced-motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (prefersReducedMotion.matches) return
+
     const canvas = canvasRef.current
     const container = containerRef.current
     if (!canvas || !container) return
 
     const ctx = canvas.getContext('2d')
     if (!ctx) return
+
+    let isPageVisible = true
+    const handleVisibility = () => {
+      isPageVisible = !document.hidden
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
 
     const resize = () => {
       canvas.width = container.clientWidth
@@ -102,6 +112,10 @@ export function StarField() {
 
     const render = () => {
       if (!ctx || !canvas) return
+      if (!isPageVisible) {
+        requestAnimationFrame(render)
+        return
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
       const mouse = mouseRef.current
@@ -260,6 +274,7 @@ export function StarField() {
     return () => {
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', handleGlobalMouseMove)
+      document.removeEventListener('visibilitychange', handleVisibility)
       cancelAnimationFrame(raf)
     }
   }, [])

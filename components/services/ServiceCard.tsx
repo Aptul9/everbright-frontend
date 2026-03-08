@@ -41,7 +41,9 @@ export const ServiceCard = forwardRef<HTMLDivElement, ServiceCardProps>(
           <div
             className={cn(
               'absolute inset-0 -z-10 pointer-events-none transition-[filter] duration-500',
-              isActive ? 'group-hover/card:delay-[700ms] group-hover/card:drop-shadow-[0_0_20px_rgba(255,255,255,0.4)]' : ''
+              isActive
+                ? 'group-hover/card:delay-[700ms] group-hover/card:drop-shadow-[0_0_20px_rgba(255,255,255,0.4)]'
+                : ''
             )}
           >
             <div className="w-full h-[85%] rounded-[32px] bg-black" />

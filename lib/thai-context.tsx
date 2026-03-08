@@ -91,9 +91,13 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
 
   // Mixer Nodes
   const nodesRef = useRef<{
-    low: BiquadFilterNode, mid: BiquadFilterNode, high: BiquadFilterNode,
-    lp: BiquadFilterNode, hp: BiquadFilterNode,
-    reverb: DelayNode, reverbGain: GainNode
+    low: BiquadFilterNode
+    mid: BiquadFilterNode
+    high: BiquadFilterNode
+    lp: BiquadFilterNode
+    hp: BiquadFilterNode
+    reverb: DelayNode
+    reverbGain: GainNode
   } | null>(null)
 
   const next = useCallback(() => {
@@ -126,59 +130,61 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
   // Sync volume separately to avoid resetting the entire audio element
   useEffect(() => {
     if (audioRef.current) {
-      audioRef.current.volume = volume;
+      audioRef.current.volume = volume
     }
-  }, [volume]);
+  }, [volume])
 
   // Sync state refs for the audio lifecycle listeners to avoid re-triggering initialization
-  const stateRef = useRef({ repeatMode, isShuffle, playlist, next });
+  const stateRef = useRef({ repeatMode, isShuffle, playlist, next })
   useEffect(() => {
-    stateRef.current = { repeatMode, isShuffle, playlist, next };
-  }, [repeatMode, isShuffle, playlist, next]);
+    stateRef.current = { repeatMode, isShuffle, playlist, next }
+  }, [repeatMode, isShuffle, playlist, next])
 
   // Initialize persistent audio once
   useEffect(() => {
-    const audio = new Audio();
-    audio.loop = false;
-    audio.crossOrigin = "anonymous";
-    audio.volume = volume;
-    audioRef.current = audio;
+    const audio = new Audio()
+    audio.loop = false
+    audio.crossOrigin = 'anonymous'
+    audio.volume = volume
+    audioRef.current = audio
 
     const updateProgress = () => {
       setProgress({
         current: audio.currentTime,
         duration: audio.duration || 0,
-      });
-    };
+      })
+    }
 
-    audio.addEventListener('timeupdate', updateProgress);
-    audio.addEventListener('loadedmetadata', updateProgress);
+    audio.addEventListener('timeupdate', updateProgress)
+    audio.addEventListener('loadedmetadata', updateProgress)
 
     const handleEnded = () => {
-      const { repeatMode, playlist, next } = stateRef.current;
+      const { repeatMode, playlist, next } = stateRef.current
       if (repeatMode === 'one') {
-        audio.currentTime = 0;
-        audio.play().catch(console.error);
+        audio.currentTime = 0
+        audio.play().catch(console.error)
       } else if (repeatMode === 'all' || playlist.length > 1) {
-        next();
+        next()
       } else {
-        setIsPlaying(false);
+        setIsPlaying(false)
       }
-    };
-    audio.addEventListener('ended', handleEnded);
+    }
+    audio.addEventListener('ended', handleEnded)
 
     return () => {
-      audio.removeEventListener('timeupdate', updateProgress);
-      audio.removeEventListener('loadedmetadata', updateProgress);
-      audio.removeEventListener('ended', handleEnded);
-      audio.pause();
-    };
-  }, []); // Truly stable initialization
+      audio.removeEventListener('timeupdate', updateProgress)
+      audio.removeEventListener('loadedmetadata', updateProgress)
+      audio.removeEventListener('ended', handleEnded)
+      audio.pause()
+    }
+  }, []) // Truly stable initialization
 
   // Setup Web Audio API
   const initAudioContext = useCallback(() => {
     if (!audioContextRef.current && audioRef.current) {
-      const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      const AudioContextClass =
+        window.AudioContext ||
+        (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
       const context = new AudioContextClass()
 
       // EQ Nodes
@@ -252,15 +258,20 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const setEQ = useCallback((type: 'bass' | 'mid' | 'treble', value: number) => {
-    setEqState(prev => ({ ...prev, [type]: value }))
+    setEqState((prev) => ({ ...prev, [type]: value }))
     if (nodesRef.current) {
-      const node = type === 'bass' ? nodesRef.current.low : type === 'mid' ? nodesRef.current.mid : nodesRef.current.high
+      const node =
+        type === 'bass'
+          ? nodesRef.current.low
+          : type === 'mid'
+            ? nodesRef.current.mid
+            : nodesRef.current.high
       node.gain.value = value
     }
   }, [])
 
   const setFilter = useCallback((type: 'lowPass' | 'highPass' | 'reverb', value: number) => {
-    setFiltersState(prev => ({ ...prev, [type]: value }))
+    setFiltersState((prev) => ({ ...prev, [type]: value }))
     if (nodesRef.current) {
       if (type === 'lowPass') nodesRef.current.lp.frequency.value = value
       if (type === 'highPass') nodesRef.current.hp.frequency.value = value
@@ -271,7 +282,7 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
   const setCue = useCallback((index: number) => {
     if (audioRef.current) {
       const currentTime = audioRef.current.currentTime
-      setCues(prev => {
+      setCues((prev) => {
         const next = [...prev]
         if (next[index] === null) {
           next[index] = currentTime
@@ -328,13 +339,13 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
   // Fetch playlist on mount
   useEffect(() => {
     fetch('/api/music')
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (Array.isArray(data)) {
           setPlaylist(data)
         }
       })
-      .catch(err => console.error('Failed to fetch playlist:', err))
+      .catch((err) => console.error('Failed to fetch playlist:', err))
   }, [])
 
   const isPlayingRef = useRef(isPlaying)
@@ -351,7 +362,9 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
 
     // Normalizziamo il percorso corrente dell'audio per il confronto
     // Usiamo decodeURIComponent per gestire correttamente spazi (%20) e caratteri speciali
-    const currentSrc = decodeURIComponent(new URL(audioRef.current.src, window.location.origin).pathname)
+    const currentSrc = decodeURIComponent(
+      new URL(audioRef.current.src, window.location.origin).pathname
+    )
 
     if (currentSrc !== track.file) {
       audioRef.current.src = track.file
@@ -422,21 +435,21 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
     values: isThai ? thaiValuesData : valuesData,
     labels: isThai
       ? {
-        services: 'บริการของเรา',
-        projects: 'โครงการของเรา',
-        values: 'ค่านิยม',
-        contact: 'ติดต่อเรา',
-        details: 'รายละเอียด',
-        send: 'ส่งข้อความ',
-      }
+          services: 'บริการของเรา',
+          projects: 'โครงการของเรา',
+          values: 'ค่านิยม',
+          contact: 'ติดต่อเรา',
+          details: 'รายละเอียด',
+          send: 'ส่งข้อความ',
+        }
       : {
-        services: 'SERVIZI',
-        projects: 'PROGETTI',
-        values: 'VALORI',
-        contact: 'CONTATTACI',
-        details: 'DETTAGLI',
-        send: 'INVIA MESSAGGIO',
-      },
+          services: 'SERVIZI',
+          projects: 'PROGETTI',
+          values: 'VALORI',
+          contact: 'CONTATTACI',
+          details: 'DETTAGLI',
+          send: 'INVIA MESSAGGIO',
+        },
     audio: {
       isPlaying,
       currentSong: playlist[currentSongIndex]?.name || 'Loading...',
@@ -445,7 +458,7 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
         const currentSong = playlist[currentSongIndex]
         setPlaylist(newPlaylist)
         if (currentSong) {
-          const newIndex = newPlaylist.findIndex(t => t.id === currentSong.id)
+          const newIndex = newPlaylist.findIndex((t) => t.id === currentSong.id)
           if (newIndex !== -1) setCurrentSongIndex(newIndex)
         }
       },
@@ -474,7 +487,7 @@ export function ThaiProvider({ children }: { children: React.ReactNode }) {
       bpm,
       setBPM: setBpm,
       cues,
-      setCue
+      setCue,
     },
   }
 

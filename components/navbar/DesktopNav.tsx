@@ -22,7 +22,7 @@ export function DesktopNav({ onScroll }: DesktopNavProps) {
             key={link.id}
             href={link.id}
             onClick={(e) => onScroll(e, link.id)}
-            className="relative text-sm font-bold tracking-[0.2em] text-gray-300 hover:text-cyan-400 hover:scale-110 transition-all duration-300 cursor-pointer whitespace-nowrap uppercase"
+            className="relative text-sm font-bold tracking-[0.2em] text-gray-300 hover:text-cyan-400 hover:scale-110 focus-visible:text-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:rounded transition-all duration-300 cursor-pointer whitespace-nowrap uppercase outline-none"
           >
             {link.name}
           </a>
