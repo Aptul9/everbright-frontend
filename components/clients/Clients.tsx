@@ -37,7 +37,7 @@ export function Clients() {
       id="clienti"
       className="relative z-10 w-full overflow-hidden py-16 text-white md:py-24"
     >
-      <div className="container mx-auto mb-12 space-y-4 px-4 text-center md:mb-16">
+      <div className="container mx-auto mb-10 space-y-4 px-4 text-center md:mb-14">
         <h2 className="text-4xl font-bold tracking-tighter uppercase md:text-6xl">
           {isThai ? 'พวกเขาเลือกเรา' : 'CI HANNO SCELTO'}
         </h2>
@@ -49,11 +49,11 @@ export function Clients() {
       </div>
 
       <div className="marquee group relative w-full">
-        <div className="marquee__track flex w-max items-center py-10">
+        <div className="marquee__track flex w-max items-center py-8">
           {row.map((c, i) => (
             <div
               key={`${c.file}-${i}`}
-              className="logochip group/chip relative mr-6 flex h-28 w-48 flex-shrink-0 items-center justify-center rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 transition-all duration-500 ease-out hover:z-10 hover:scale-[1.3] hover:shadow-[0_12px_50px_rgba(34,211,238,0.45)] hover:ring-2 hover:ring-cyan-400/60 md:mr-8 md:h-32 md:w-56 md:p-6"
+              className="logochip group/chip relative mr-6 flex h-24 w-44 flex-shrink-0 items-center justify-center rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition-all duration-500 ease-out hover:z-10 hover:scale-[1.12] hover:shadow-[0_10px_40px_rgba(34,211,238,0.4)] hover:ring-2 hover:ring-cyan-400/60 md:mr-8 md:h-28 md:w-52 md:p-6"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -61,10 +61,10 @@ export function Clients() {
                 alt={c.name}
                 draggable={false}
                 className={
-                  'w-auto max-w-full object-contain transition-all duration-500 ease-out max-h-16 md:max-h-20 group-hover/chip:scale-105 ' +
+                  'h-full w-full object-contain transition-[filter,opacity] duration-500 ' +
                   (c.dark
                     ? 'opacity-80 [filter:brightness(0)] group-hover/chip:opacity-100'
-                    : 'opacity-75 grayscale group-hover/chip:opacity-100 group-hover/chip:grayscale-0')
+                    : 'opacity-70 grayscale group-hover/chip:opacity-100 group-hover/chip:grayscale-0')
                 }
               />
             </div>
