@@ -10,7 +10,7 @@ type Client = { name: string; file: string; h: number; dark?: boolean; ecb?: boo
 const V = '6'
 
 const clients: Client[] = [
-  { name: 'PwC', file: 'pwc.svg', h: 52 },
+  { name: 'PwC', file: 'pwc.svg', h: 64 },
   { name: 'KPMG', file: 'kpmg.svg', h: 46 },
   { name: 'Sky', file: 'sky.svg', h: 48 },
   { name: 'UniCredit', file: 'unicredit.svg', h: 28 },
@@ -18,7 +18,7 @@ const clients: Client[] = [
   { name: 'Tata', file: 'tata.svg', h: 40 },
   { name: 'Capgemini', file: 'capgemini.svg', h: 32 },
   { name: 'MSC Cruises', file: 'msc.png', h: 36 },
-  { name: 'Delhaize', file: 'delhaize.svg', h: 32 },
+  { name: 'Delhaize', file: 'delhaize.svg', h: 44 },
   { name: 'Iveco', file: 'iveco.svg', h: 26 },
   { name: 'European Central Bank', file: 'ecb.svg', h: 40, ecb: true },
   { name: 'Reply', file: 'reply.svg', h: 36 },
