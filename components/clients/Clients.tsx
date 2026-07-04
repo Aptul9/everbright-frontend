@@ -2,109 +2,90 @@
 
 import { useThaiData } from '@/lib/thai-context'
 
-type Client = { name: string; file: string; dark?: boolean }
+// Per-logo height in px (desktop). This is the ONE knob to tune each logo
+// individually — change a single number without touching the others.
+type Client = { name: string; file: string; h: number; dark?: boolean; ecb?: boolean }
 
-// Brands / companies worked with. `dark: true` = the source logo is solid white,
-// so we render it black to stay visible on the light chip.
+// Bump when logo files change, to bust the browser image cache.
+const V = '5'
+
 const clients: Client[] = [
-  { name: 'PwC', file: 'pwc.svg' },
-  { name: 'KPMG', file: 'kpmg.svg' },
-  { name: 'Sky', file: 'sky.svg' },
-  { name: 'UniCredit', file: 'unicredit.svg' },
-  { name: 'Tesco', file: 'tesco.svg' },
-  { name: 'Tata', file: 'tata.svg' },
-  { name: 'Capgemini', file: 'capgemini.svg' },
-  { name: 'MSC Cruises', file: 'msc.png' },
-  { name: 'Delhaize', file: 'delhaize.svg' },
-  { name: 'Iveco', file: 'iveco.svg' },
-  { name: 'European Central Bank', file: 'ecb.svg' },
-  { name: 'Reply', file: 'reply.svg' },
-  { name: 'Fincons', file: 'fincons.svg' },
-  { name: 'BIP', file: 'bip.svg', dark: true },
-  { name: 'agap2', file: 'agap2.svg' },
-  { name: 'Microgame', file: 'microgame.svg' },
-  { name: 'Ryze', file: 'ryze.svg' },
+  { name: 'PwC', file: 'pwc.svg', h: 42 },
+  { name: 'KPMG', file: 'kpmg.svg', h: 34 },
+  { name: 'Sky', file: 'sky.svg', h: 36 },
+  { name: 'UniCredit', file: 'unicredit.svg', h: 28 },
+  { name: 'Tesco', file: 'tesco.svg', h: 36 },
+  { name: 'Tata', file: 'tata.svg', h: 40 },
+  { name: 'Capgemini', file: 'capgemini.svg', h: 32 },
+  { name: 'MSC Cruises', file: 'msc.png', h: 36 },
+  { name: 'Delhaize', file: 'delhaize.svg', h: 32 },
+  { name: 'Iveco', file: 'iveco.svg', h: 26 },
+  { name: 'European Central Bank', file: 'ecb.svg', h: 40, ecb: true },
+  { name: 'Reply', file: 'reply.svg', h: 36 },
+  { name: 'Fincons', file: 'fincons.svg', h: 36 },
+  { name: 'BIP', file: 'bip.svg', h: 34, dark: true },
+  { name: 'agap2', file: 'agap2.svg', h: 36 },
+  { name: 'Microgame', file: 'microgame.svg', h: 30 },
+  { name: 'Ryze', file: 'ryze.svg', h: 36 },
 ]
 
 export function Clients() {
   const { isThai } = useThaiData()
 
-  // Duplicate the set so the -50% keyframe loops seamlessly.
-  const row = [...clients, ...clients]
-
   return (
-    <section
-      id="clienti"
-      className="relative z-10 w-full overflow-hidden py-16 text-white md:py-24"
-    >
-      <div className="container mx-auto mb-10 space-y-4 px-4 text-center md:mb-14">
-        <h2 className="text-4xl font-bold tracking-tighter uppercase md:text-6xl">
-          {isThai ? 'พวกเขาเลือกเรา' : 'CI HANNO SCELTO'}
-        </h2>
-        <p className="mx-auto max-w-2xl text-base text-gray-400">
-          {isThai
-            ? 'แบรนด์และองค์กรที่ไว้วางใจในความเชี่ยวชาญของเรา'
-            : 'Brand e aziende che hanno scelto la nostra esperienza.'}
-        </p>
-      </div>
+    <section id="clienti" className="relative z-10 w-full py-16 text-white md:py-24">
+      <div className="container mx-auto px-4">
+        <div className="mb-10 space-y-4 text-center md:mb-14">
+          <h2 className="text-4xl font-bold tracking-tighter uppercase md:text-6xl">
+            {isThai ? 'พวกเขาเลือกเรา' : 'CI HANNO SCELTO'}
+          </h2>
+          <p className="mx-auto max-w-2xl text-base text-gray-400">
+            {isThai
+              ? 'แบรนด์และองค์กรที่ไว้วางใจในความเชี่ยวชาญของเรา'
+              : 'Brand e aziende che hanno scelto la nostra esperienza.'}
+          </p>
+        </div>
 
-      <div className="marquee group relative w-full">
-        <div className="marquee__track flex w-max items-center py-8">
-          {row.map((c, i) => (
+        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-4 md:gap-5">
+          {clients.map((c) => (
             <div
-              key={`${c.file}-${i}`}
-              className="logochip group/chip relative mr-6 flex h-24 w-44 flex-shrink-0 items-center justify-center rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition-all duration-500 ease-out hover:z-10 hover:scale-[1.12] hover:shadow-[0_10px_40px_rgba(34,211,238,0.4)] hover:ring-2 hover:ring-cyan-400/60 md:mr-8 md:h-28 md:w-52 md:p-6"
+              key={c.file}
+              className="group/chip flex h-24 w-40 items-center justify-center rounded-2xl bg-white px-4 shadow-sm ring-1 ring-black/5 transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1 hover:scale-[1.03] hover:ring-2 hover:ring-cyan-400/60 hover:shadow-[0_12px_40px_rgba(34,211,238,0.35)] md:h-28 md:w-48"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/logos/${c.file}`}
-                alt={c.name}
-                draggable={false}
-                className={
-                  'h-full w-full object-contain transition-[filter,opacity] duration-500 ' +
-                  (c.dark
-                    ? 'opacity-80 [filter:brightness(0)] group-hover/chip:opacity-100'
-                    : 'opacity-70 grayscale group-hover/chip:opacity-100 group-hover/chip:grayscale-0')
-                }
-              />
+              {c.ecb ? (
+                <div className="flex items-center gap-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/logos/ecb.svg?v=${V}`}
+                    alt=""
+                    draggable={false}
+                    style={{ height: c.h }}
+                    className="w-auto object-contain"
+                  />
+                  <span className="text-left text-[9px] font-bold uppercase leading-[1.15] tracking-wide text-[#003299] md:text-[10px]">
+                    European
+                    <br />
+                    Central
+                    <br />
+                    Bank
+                  </span>
+                </div>
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={`/logos/${c.file}?v=${V}`}
+                  alt={c.name}
+                  draggable={false}
+                  style={{ height: c.h, maxWidth: '84%' }}
+                  className={
+                    'w-auto object-contain ' + (c.dark ? '[filter:brightness(0)]' : '')
+                  }
+                />
+              )}
             </div>
           ))}
         </div>
       </div>
-
-      <style jsx>{`
-        .marquee {
-          -webkit-mask-image: linear-gradient(
-            to right,
-            transparent,
-            #000 6%,
-            #000 94%,
-            transparent
-          );
-          mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-        }
-        .marquee__track {
-          animation: clients-marquee 55s linear infinite;
-          width: max-content;
-          will-change: transform;
-        }
-        .marquee:hover .marquee__track {
-          animation-play-state: paused;
-        }
-        @keyframes clients-marquee {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .marquee__track {
-            animation: none;
-          }
-        }
-      `}</style>
     </section>
   )
 }
