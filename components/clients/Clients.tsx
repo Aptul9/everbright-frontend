@@ -85,28 +85,28 @@ export function Clients() {
       </div>
 
       <div
-        className="relative mx-auto max-w-6xl"
+        className="relative w-full"
         onMouseEnter={() => (pausedRef.current = true)}
         onMouseLeave={() => (pausedRef.current = false)}
       >
         <button
           onClick={() => nudge(-1)}
           aria-label="Scorri a sinistra"
-          className={`${arrowCls} left-2`}
+          className={`${arrowCls} left-4 md:left-8`}
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
         <button
           onClick={() => nudge(1)}
           aria-label="Scorri a destra"
-          className={`${arrowCls} right-2`}
+          className={`${arrowCls} right-4 md:right-8`}
         >
           <ChevronRight className="h-6 w-6" />
         </button>
 
         <div
           ref={scrollerRef}
-          className="clients-scroller flex items-center gap-4 overflow-x-auto px-6 py-4 md:gap-5 md:px-16"
+          className="clients-scroller flex items-center gap-4 overflow-x-auto px-6 py-4 md:gap-5 md:px-20"
         >
           {row.map((c, i) => {
             const isDelhaize = c.file === 'delhaize.svg'
