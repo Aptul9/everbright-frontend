@@ -3,6 +3,7 @@ import { Services } from '@/components/services/Services'
 import { Projects } from '@/components/projects/Projects'
 import { StarField } from '@/components/effects/StarField'
 import { Values } from '@/components/values/Values'
+import { Clients } from '@/components/clients/Clients'
 import { Company } from '@/components/company/Company'
 import { Footer } from '@/components/footer/Footer'
 import { ClickSparkle } from '@/components/effects/ClickSparkle'
@@ -18,6 +19,7 @@ export default function Home() {
       <Services />
       <Projects />
       <Values />
+      <Clients />
       <Company />
       <Footer />
       <ClickSparkle />
