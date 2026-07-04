@@ -7,12 +7,12 @@ import { useThaiData } from '@/lib/thai-context'
 type Client = { name: string; file: string; h: number; dark?: boolean; ecb?: boolean }
 
 // Bump when logo files change, to bust the browser image cache.
-const V = '5'
+const V = '6'
 
 const clients: Client[] = [
-  { name: 'PwC', file: 'pwc.svg', h: 42 },
-  { name: 'KPMG', file: 'kpmg.svg', h: 34 },
-  { name: 'Sky', file: 'sky.svg', h: 36 },
+  { name: 'PwC', file: 'pwc.svg', h: 52 },
+  { name: 'KPMG', file: 'kpmg.svg', h: 46 },
+  { name: 'Sky', file: 'sky.svg', h: 48 },
   { name: 'UniCredit', file: 'unicredit.svg', h: 28 },
   { name: 'Tesco', file: 'tesco.svg', h: 36 },
   { name: 'Tata', file: 'tata.svg', h: 40 },
@@ -23,7 +23,7 @@ const clients: Client[] = [
   { name: 'European Central Bank', file: 'ecb.svg', h: 40, ecb: true },
   { name: 'Reply', file: 'reply.svg', h: 36 },
   { name: 'Fincons', file: 'fincons.svg', h: 36 },
-  { name: 'BIP', file: 'bip.svg', h: 34, dark: true },
+  { name: 'BIP', file: 'bip.svg', h: 56, dark: true },
   { name: 'agap2', file: 'agap2.svg', h: 36 },
   { name: 'Microgame', file: 'microgame.svg', h: 30 },
   { name: 'Ryze', file: 'ryze.svg', h: 36 },
@@ -69,6 +69,25 @@ export function Clients() {
                     <br />
                     Bank
                   </span>
+                </div>
+              ) : c.file === 'delhaize.svg' ? (
+                <div className="flex flex-col items-center gap-0.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/logos/delhaize-lion.svg?v=${V}`}
+                    alt=""
+                    draggable={false}
+                    style={{ height: c.h }}
+                    className="w-auto object-contain"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/logos/delhaize.svg?v=${V}`}
+                    alt="Delhaize"
+                    draggable={false}
+                    style={{ height: Math.round(c.h * 0.5) }}
+                    className="w-auto object-contain"
+                  />
                 </div>
               ) : (
                 /* eslint-disable-next-line @next/next/no-img-element */
