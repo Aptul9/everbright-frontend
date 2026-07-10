@@ -4,6 +4,7 @@ import './globals.css'
 import { Navbar } from '@/components/navbar/Navbar'
 import { ThaiProvider } from '@/lib/thai-context'
 import { LangUpdater } from '@/components/LangUpdater'
+import { WebMCP } from '@/components/agent/WebMCP'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -42,6 +43,7 @@ export default function RootLayout({
       >
         <ThaiProvider>
           <LangUpdater />
+          <WebMCP />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-cyan-400 focus:text-black focus:rounded-lg focus:font-bold focus:text-sm"

@@ -1,34 +1,6 @@
 import { servicesData, projectsData, valuesData } from './data'
 import { SITE_URL } from './site'
-
-// Client names shown in the Clients carousel (components/clients/Clients.tsx).
-// Kept as a literal list here so the markdown builder stays edge-safe and free of JSX.
-const CLIENTS = [
-  'PwC',
-  'KPMG',
-  'Sky',
-  'UniCredit',
-  'Tesco',
-  'Tata',
-  'Capgemini',
-  'MSC Cruises',
-  'Delhaize',
-  'Iveco',
-  'European Central Bank',
-  'Reply',
-  'Fincons',
-  'BIP',
-  'agap2',
-  'Microgame',
-  'Ryze',
-]
-
-const COMPANY = {
-  legalName: 'Everbright S.R.L.S.',
-  address: 'Via Castromurro 39, 87021 Belvedere Marittimo (CS), Italia',
-  vat: '03943760789',
-  rea: 'CS-267446',
-}
+import { COMPANY, CLIENTS } from './company'
 
 // Rough token estimate (~4 chars/token), used for the x-markdown-tokens response header.
 export function estimateTokens(text: string): number {
@@ -159,6 +131,15 @@ export function buildLlmsTxt(): string {
   s.push(`- Modulo di contatto: ${SITE_URL}/`)
   s.push('- Sede legale: Via Castromurro 39, 87021 Belvedere Marittimo (CS), Italia')
   s.push('- P.IVA 03943760789')
+  s.push('')
+
+  s.push('## Per agenti AI')
+  s.push(`- Server MCP (Streamable HTTP): ${SITE_URL}/api/mcp`)
+  s.push(`- MCP Server Card: ${SITE_URL}/.well-known/mcp/server-card.json`)
+  s.push(`- API Catalog (RFC 9727): ${SITE_URL}/.well-known/api-catalog`)
+  s.push(`- OpenAPI: ${SITE_URL}/openapi.json`)
+  s.push(`- Agent Skills: ${SITE_URL}/.well-known/agent-skills/index.json`)
+  s.push('- Homepage in Markdown: stessa URL con header `Accept: text/markdown`')
   s.push('')
 
   return s.join('\n')

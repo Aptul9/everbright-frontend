@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ContactModal } from '@/components/contact/ContactModal'
 import { NavbarLogo } from './NavbarLogo'
 import { DesktopNav } from './DesktopNav'
@@ -11,6 +11,13 @@ export function Navbar() {
   const [isContactOpen, setIsContactOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isTouched, setIsTouched] = useState(false)
+
+  // Let the WebMCP `everbright_open_contact` tool (components/agent/WebMCP.tsx) open the modal.
+  useEffect(() => {
+    const open = () => setIsContactOpen(true)
+    window.addEventListener('everbright:open-contact', open)
+    return () => window.removeEventListener('everbright:open-contact', open)
+  }, [])
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
