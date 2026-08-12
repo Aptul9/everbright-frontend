@@ -5,6 +5,7 @@ import { Navbar } from '@/components/navbar/Navbar'
 import { ThaiProvider } from '@/lib/thai-context'
 import { LangUpdater } from '@/components/LangUpdater'
 import { WebMCP } from '@/components/agent/WebMCP'
+import { SITE_URL } from '@/lib/site'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -21,13 +22,37 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
+const TITLE = 'Everbright: Illumina il tuo business'
+const DESCRIPTION = 'Trasformiamo processi manuali in software e automazioni AI.'
+
+// The social card itself is app/opengraph-image.jpg and app/twitter-image.jpg. Next builds the
+// og:image, og:image:width/height/type and og:image:alt tags from those files, resolving the URL
+// against metadataBase. Without a card, scrapers fall back to the apple-touch-icon, which is a
+// transparent PNG and renders as a logo on a white sheet.
 export const metadata: Metadata = {
-  title: 'Everbright',
-  description: 'Illumina il tuo business',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: '/logo-icon.png?v=3',
     apple: '/logo-icon.png?v=3',
     shortcut: '/logo-icon.png?v=3',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'it_IT',
+    url: '/',
+    siteName: 'Everbright',
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
   },
 }
 
