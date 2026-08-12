@@ -32,10 +32,12 @@ const SEO_DESCRIPTION =
   'Sviluppo software su misura, automazioni AI, cloud e cyber security per le aziende. Trasformiamo processi manuali in sistemi che funzionano.'
 const SHARE_DESCRIPTION = 'Trasformiamo processi manuali in software e automazioni AI.'
 
-// Icons come from app/icon.png and app/apple-icon.png. They are square and sit on the dark brand
-// background: the previous /logo-icon.png was 1024x682 with a transparent ground, so browsers
-// letterboxed it and the pale mark disappeared against a white tab and against the Google result
-// row. Next hashes both URLs, which is what forces the old favicon out of the caches.
+// Icons come from app/icon.png, app/favicon.ico and app/apple-icon.png, all square canvases so
+// browsers stop letterboxing them. The tab icons hold the full mark on its dark ground, masked to a
+// circle: /logo-icon.png fades to white at the highlights, so on a transparent ground it used to
+// vanish against a white tab and against the Google result row, and the dark disc is what carries
+// it on light and dark alike. apple-icon keeps the plain square, since iOS applies its own mask.
+// Next hashes every URL, which is what evicts the old favicon from the caches.
 //
 // The social card itself is app/opengraph-image.jpg and app/twitter-image.jpg. Next builds the
 // og:image, og:image:width/height/type and og:image:alt tags from those files, resolving the URL
