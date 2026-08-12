@@ -23,8 +23,20 @@ const geistMono = Geist_Mono({
 })
 
 const TITLE = 'Everbright: Illumina il tuo business'
-const DESCRIPTION = 'Trasformiamo processi manuali in software e automazioni AI.'
 
+// Two audiences, two lines. SEO_DESCRIPTION goes to <meta name="description"> and is read off a
+// results page by someone who just typed a query, so it carries the service words. SHARE_DESCRIPTION
+// goes to og:description and twitter:description, where the reader already got the link from a
+// person and sees two lines inside a chat bubble.
+const SEO_DESCRIPTION =
+  'Sviluppo software su misura, automazioni AI, cloud e cyber security per le aziende. Trasformiamo processi manuali in sistemi che funzionano.'
+const SHARE_DESCRIPTION = 'Trasformiamo processi manuali in software e automazioni AI.'
+
+// Icons come from app/icon.png and app/apple-icon.png. They are square and sit on the dark brand
+// background: the previous /logo-icon.png was 1024x682 with a transparent ground, so browsers
+// letterboxed it and the pale mark disappeared against a white tab and against the Google result
+// row. Next hashes both URLs, which is what forces the old favicon out of the caches.
+//
 // The social card itself is app/opengraph-image.jpg and app/twitter-image.jpg. Next builds the
 // og:image, og:image:width/height/type and og:image:alt tags from those files, resolving the URL
 // against metadataBase. Without a card, scrapers fall back to the apple-touch-icon, which is a
@@ -32,14 +44,9 @@ const DESCRIPTION = 'Trasformiamo processi manuali in software e automazioni AI.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
-  description: DESCRIPTION,
+  description: SEO_DESCRIPTION,
   alternates: {
     canonical: '/',
-  },
-  icons: {
-    icon: '/logo-icon.png?v=3',
-    apple: '/logo-icon.png?v=3',
-    shortcut: '/logo-icon.png?v=3',
   },
   openGraph: {
     type: 'website',
@@ -47,12 +54,12 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Everbright',
     title: TITLE,
-    description: DESCRIPTION,
+    description: SHARE_DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
-    description: DESCRIPTION,
+    description: SHARE_DESCRIPTION,
   },
 }
 
