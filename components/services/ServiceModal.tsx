@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import { useThaiData } from '@/lib/thai-context'
 import { servicesData } from '@/lib/data'
+import { ModalDialog } from '@/components/ui/modal-dialog'
 
 interface ServiceModalProps {
   isOpen: boolean
@@ -24,32 +25,26 @@ export function ServiceModal({ isOpen, onClose, onContact, service }: ServiceMod
     if (isOpen) {
       const timer = setTimeout(() => setIsVisible(true), 10)
       const shineTimer = setTimeout(() => setTriggerShine(true), 800)
-      document.body.style.overflow = 'hidden'
-
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') onClose()
-      }
-      window.addEventListener('keydown', handleKeyDown)
 
       return () => {
         clearTimeout(timer)
         clearTimeout(shineTimer)
-        window.removeEventListener('keydown', handleKeyDown)
       }
     } else {
       const timer = setTimeout(() => setIsVisible(false), 300)
       setTriggerShine(false)
-      document.body.style.overflow = 'unset'
       return () => clearTimeout(timer)
     }
-  }, [isOpen, onClose])
+  }, [isOpen])
 
   if (!isOpen && !isVisible) return null
 
   return (
-    <div
+    <ModalDialog
+      aria-label={service?.title || ''}
+      onClose={onClose}
       className={cn(
-        'fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 transition-all duration-500',
+        'fixed inset-0 open:flex items-center justify-center p-4 md:p-6 transition-all duration-500',
         isOpen ? 'bg-black/80 backdrop-blur-sm opacity-100' : 'bg-black/0 backdrop-blur-0 opacity-0'
       )}
       onClick={onClose}
@@ -63,6 +58,7 @@ export function ServiceModal({ isOpen, onClose, onContact, service }: ServiceMod
       >
         <button
           onClick={onClose}
+          aria-label={isThai ? 'ปิด' : 'Chiudi'}
           className="absolute top-4 right-4 z-50 p-2 text-white/50 hover:text-white transition-all hover:scale-110 active:scale-95 bg-black/20 hover:bg-white/10 rounded-full backdrop-blur-md"
         >
           <X className="w-5 h-5" />
@@ -232,6 +228,6 @@ export function ServiceModal({ isOpen, onClose, onContact, service }: ServiceMod
           </button>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   )
 }

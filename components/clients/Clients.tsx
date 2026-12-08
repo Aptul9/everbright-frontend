@@ -39,22 +39,31 @@ export function Clients() {
   const row = [...clients, ...clients]
 
   // Continuous auto-scroll; wraps at the halfway point (identical duplicate) so
-  // the loop is seamless. Pauses while hovered.
+  // the loop is seamless. Pauses while hovered, stands still with reduced motion,
+  // and runs only while the strip is on screen.
   useEffect(() => {
     const sc = scrollerRef.current
     if (!sc) return
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     let raf = 0
     const tick = () => {
       const half = sc.scrollWidth / 2
-      if (!pausedRef.current) sc.scrollLeft += 0.7
+      if (!pausedRef.current && !reduce.matches) sc.scrollLeft += 0.7
       if (half > 0) {
         if (sc.scrollLeft >= half) sc.scrollLeft -= half
         else if (sc.scrollLeft < 0) sc.scrollLeft += half
       }
       raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf)
+      if (entry.isIntersecting) raf = requestAnimationFrame(tick)
+    })
+    io.observe(sc)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
   }, [])
 
   const nudge = (dir: number) => {
@@ -122,6 +131,7 @@ export function Clients() {
                       src={`/logos/ecb.svg?v=${V}`}
                       alt=""
                       draggable={false}
+                      loading="lazy"
                       style={{ height: c.h }}
                       className="w-auto object-contain opacity-70 grayscale transition duration-300 group-hover/chip:opacity-100 group-hover/chip:grayscale-0"
                     />
@@ -140,6 +150,7 @@ export function Clients() {
                       src={`/logos/delhaize-lion.svg?v=${V}`}
                       alt=""
                       draggable={false}
+                      loading="lazy"
                       style={{ height: c.h }}
                       className="w-auto object-contain"
                     />
@@ -148,6 +159,7 @@ export function Clients() {
                       src={`/logos/delhaize.svg?v=${V}`}
                       alt="Delhaize"
                       draggable={false}
+                      loading="lazy"
                       style={{ height: Math.round(c.h * 0.5) }}
                       className="w-auto object-contain"
                     />
@@ -158,6 +170,7 @@ export function Clients() {
                     src={`/logos/${c.file}?v=${V}`}
                     alt={c.name}
                     draggable={false}
+                    loading="lazy"
                     style={{ height: c.h, maxWidth: '84%' }}
                     className={
                       'w-auto object-contain transition duration-300 ' +

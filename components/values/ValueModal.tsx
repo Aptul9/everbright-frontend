@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { X, ArrowRight, Target, Eye, Shield, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useThaiData } from '@/lib/thai-context'
+import { ModalDialog } from '@/components/ui/modal-dialog'
 interface ValueModalProps {
   isOpen: boolean
   onClose: () => void
@@ -35,40 +36,31 @@ export function ValueModal({ isOpen, onClose, onContact, value }: ValueModalProp
     if (isOpen) {
       const timer = setTimeout(() => setIsVisible(true), 10)
       const shineTimer = setTimeout(() => setTriggerShine(true), 800)
-      document.body.style.overflow = 'hidden'
-
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') onClose()
-      }
-      window.addEventListener('keydown', handleKeyDown)
 
       return () => {
         clearTimeout(timer)
         clearTimeout(shineTimer)
-        window.removeEventListener('keydown', handleKeyDown)
       }
     } else {
       const timer = setTimeout(() => setIsVisible(false), 300)
       const shineTimer = setTimeout(() => setTriggerShine(false), 0)
-      document.body.style.overflow = 'unset'
       return () => {
         clearTimeout(timer)
         clearTimeout(shineTimer)
       }
     }
-  }, [isOpen, onClose])
+  }, [isOpen])
 
   if (!isOpen && !isVisible) return null
 
   const Icon = value ? icons[value.icon as keyof typeof icons] : Target
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <ModalDialog
       aria-label={value?.title || ''}
+      onClose={onClose}
       className={cn(
-        'fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 transition-all duration-500',
+        'fixed inset-0 open:flex items-center justify-center p-4 md:p-6 transition-all duration-500',
         isOpen ? 'bg-black/80 backdrop-blur-sm opacity-100' : 'bg-black/0 backdrop-blur-0 opacity-0'
       )}
       onClick={onClose}
@@ -219,6 +211,6 @@ export function ValueModal({ isOpen, onClose, onContact, value }: ValueModalProp
           </button>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   )
 }

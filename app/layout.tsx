@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Inter } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/navbar/Navbar'
@@ -43,6 +43,12 @@ const SHARE_DESCRIPTION = 'Trasformiamo processi manuali in software e automazio
 // og:image, og:image:width/height/type and og:image:alt tags from those files, resolving the URL
 // against metadataBase. Without a card, scrapers fall back to the apple-touch-icon, which is a
 // transparent PNG and renders as a logo on a white sheet.
+// The site is dark only: scrollbars, form controls and the first paint follow it.
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+  themeColor: '#000000',
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,

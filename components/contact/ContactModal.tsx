@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { ContactForm } from './ContactForm'
+import { ModalDialog } from '@/components/ui/modal-dialog'
 import { useThaiData } from '@/lib/thai-context'
 
 interface ContactModalProps {
@@ -15,7 +16,6 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [visible, setVisible] = useState(false)
   const [triggerShine, setTriggerShine] = useState(false)
   const [touchedElement, setTouchedElement] = useState<string | null>(null)
-  const modalRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (isOpen) {
@@ -23,40 +23,11 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
         setVisible(true)
         setTriggerShine(true)
       }, 10)
-      document.body.style.overflow = 'hidden'
       const shineResetTimer = setTimeout(() => setTriggerShine(false), 2500)
-
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') onClose()
-
-        // Focus trap
-        if (e.key === 'Tab' && modalRef.current) {
-          const focusable = modalRef.current.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-          )
-          const first = focusable[0]
-          const last = focusable[focusable.length - 1]
-          if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault()
-            last?.focus()
-          } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault()
-            first?.focus()
-          }
-        }
-      }
-      window.addEventListener('keydown', handleKeyDown)
-
-      // Focus close button when modal opens
-      const focusTimer = setTimeout(() => {
-        modalRef.current?.querySelector<HTMLElement>('button')?.focus()
-      }, 100)
 
       return () => {
         clearTimeout(timer)
         clearTimeout(shineResetTimer)
-        clearTimeout(focusTimer)
-        window.removeEventListener('keydown', handleKeyDown)
       }
     } else {
       const timer = setTimeout(() => {
@@ -64,19 +35,17 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
         setTriggerShine(false)
         setTouchedElement(null)
       }, 500)
-      document.body.style.overflow = 'unset'
       return () => clearTimeout(timer)
     }
-  }, [isOpen, onClose])
+  }, [isOpen])
 
   if (!visible && !isOpen) return null
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <ModalDialog
       aria-labelledby="contact-modal-title"
-      className={`fixed inset-0 z-100 flex justify-center items-start md:items-center p-4 sm:p-6 overflow-y-auto transition-all duration-500 ${
+      onClose={onClose}
+      className={`fixed inset-0 open:flex justify-center items-start md:items-center p-4 sm:p-6 overflow-y-auto transition-all duration-500 ${
         isOpen
           ? 'bg-black/40 backdrop-blur-md opacity-100'
           : 'bg-black/0 backdrop-blur-none opacity-0 pointer-events-none'
@@ -84,7 +53,6 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
       onClick={onClose}
     >
       <div
-        ref={modalRef}
         className={`relative w-full max-w-2xl my-auto bg-zinc-900/90 backdrop-blur-xl border border-white/20 rounded-[32px] shadow-[0_0_60px_rgba(34,211,238,0.15)] p-6 sm:p-8 md:p-12 overflow-hidden transition-all duration-500 transform group/form ${
           isOpen ? 'scale-100 translate-y-0 opacity-100' : 'scale-95 translate-y-10 opacity-0'
         } hover:shadow-[0_0_120px_rgba(34,211,238,0.3)] hover:border-cyan-400/30`}
@@ -130,6 +98,6 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
         <ContactForm onSuccess={onClose} triggerAnimation={triggerShine} />
       </div>
-    </div>
+    </ModalDialog>
   )
 }
