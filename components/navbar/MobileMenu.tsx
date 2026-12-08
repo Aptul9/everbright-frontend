@@ -59,6 +59,7 @@ export function MobileMenu({ isOpen, onClose, onContactClick, onScroll }: Mobile
       role="dialog"
       aria-modal="true"
       aria-label={isThai ? 'เมนูนำทาง' : 'Menu di navigazione'}
+      inert={!isOpen}
       className={`fixed inset-0 z-40 md:hidden bg-black transition-all duration-500 flex flex-col justify-center items-center gap-8 cursor-pointer ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
       onClick={onClose}
     >

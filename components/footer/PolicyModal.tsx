@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
+import { ModalDialog } from '@/components/ui/modal-dialog'
 
 interface PolicyModalProps {
   isOpen: boolean
@@ -22,8 +23,6 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
         setTriggerShine(true)
       }, 10)
 
-      document.body.style.overflow = 'hidden'
-
       const shineResetTimer = setTimeout(() => setTriggerShine(false), 2500)
 
       return () => {
@@ -36,8 +35,6 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
         setTriggerShine(false)
       }, 500)
 
-      document.body.style.overflow = 'unset'
-
       return () => clearTimeout(timer)
     }
   }, [isOpen])
@@ -45,11 +42,10 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
   if (!visible && !isOpen) return null
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <ModalDialog
       aria-label={title}
-      className={`fixed inset-0 z-100 flex justify-center items-start md:items-center p-4 sm:p-6 overflow-y-auto transition-all duration-500 ${
+      onClose={onClose}
+      className={`fixed inset-0 open:flex justify-center items-start md:items-center p-4 sm:p-6 overflow-y-auto transition-all duration-500 ${
         isOpen
           ? 'bg-black/40 backdrop-blur-md opacity-100'
           : 'bg-black/0 backdrop-blur-none opacity-0 pointer-events-none'
@@ -118,6 +114,6 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
           background: rgba(255, 255, 255, 0.2);
         }
       `}</style>
-    </div>
+    </ModalDialog>
   )
 }
