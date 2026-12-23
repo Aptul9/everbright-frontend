@@ -1,7 +1,7 @@
 'use server'
 
-import nodemailer from 'nodemailer'
 import { areas, emailError, isRequestType, nameError, requestTypes, roles } from '@/lib/contact'
+import { sendToContactMailbox } from '@/lib/mail'
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -32,24 +32,10 @@ export async function sendEmail(formData: FormData) {
     [hiring ? 'Profili' : 'Servizi', scelte.join(', ') || 'Non specificati'],
   ]
 
-  const transporter = nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: 587,
-    secure: false,
-    requireTLS: true,
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
-  })
-
   try {
-    await transporter.sendMail({
-      from: process.env.EMAIL_FROM,
-      to: process.env.EMAIL_TO,
-      replyTo: email,
+    await sendToContactMailbox({
+      replyTo: { name: nome, address: email },
       subject: `Nuovo contatto: ${nome} (${requestTypes[tipo].label})`,
-      text: `${righe.map(([label, value]) => `${label}: ${value}`).join('\n')}\n\nMessaggio:\n${messaggio || 'Nessun messaggio'}\n`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
           <h2>Nuovo messaggio dal sito</h2>
