@@ -1,4 +1,4 @@
-import { HEADLINE, LEAD, modelsData, servicesData } from './data'
+import { HEADLINE, LEAD, MOTTO, modelsData, servicesData } from './data'
 import { SITE_URL } from './site'
 import { CLIENTS, COMPANY, CONTACT_EMAIL } from './company'
 
@@ -21,7 +21,7 @@ export function buildHomepageMarkdown(): string {
   s.push('')
   s.push('# Everbright')
   s.push('')
-  s.push(`**${HEADLINE}**`)
+  s.push(`**${MOTTO}.** ${HEADLINE}`)
   s.push('')
   s.push(LEAD)
   s.push('')
@@ -69,7 +69,7 @@ export function buildLlmsTxt(): string {
 
   s.push('# Everbright')
   s.push('')
-  s.push(`> ${COMPANY.legalName}, società italiana di servizi IT. ${HEADLINE}`)
+  s.push(`> ${COMPANY.legalName}, società italiana di servizi IT ("${MOTTO}"). ${HEADLINE}`)
   s.push('')
   s.push(LEAD)
   s.push('')

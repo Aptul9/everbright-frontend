@@ -1,11 +1,15 @@
 import { Brand } from '@/components/navbar/Brand'
+import { MOTTO } from '@/lib/data'
 import { Policy } from './Policy'
 import { cookieContent, privacyContent } from './policy-data'
 
 export function Footer() {
   return (
     <footer>
-      <Brand />
+      <div>
+        <Brand />
+        <p className="motto">{MOTTO}</p>
+      </div>
       <p>
         Everbright S.r.l.s.
         <br />
