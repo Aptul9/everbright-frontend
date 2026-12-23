@@ -1239,6 +1239,9 @@ footer .brand {
   color: var(--on-dark);
   margin-top: -8px;
 }
+.motto {
+  margin-top: 4px;
+}
 footer button {
   display: block;
   padding: 0;

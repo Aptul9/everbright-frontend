@@ -1,4 +1,5 @@
 // Site copy, shared by the page and by the agent-facing endpoints so the two never drift.
+export const MOTTO = 'Illumina il tuo business'
 export const HEADLINE = 'Trasformiamo processi manuali in software e automazioni AI.'
 export const LEAD =
   'Progettiamo e sviluppiamo il software, poi gestiamo anche l’infrastruttura su cui gira, in cloud o on-premise.'
