@@ -5,7 +5,9 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type ChangeEvent,
   type CSSProperties,
+  type FocusEvent,
   type FormEvent,
   type KeyboardEvent,
 } from 'react'
@@ -59,12 +61,17 @@ export function Contact() {
     required: true,
     'aria-describedby': `${name}-errore`,
     'aria-invalid': errors[name] === undefined ? undefined : errors[name] !== '',
-    onBlur: () => field(name).value && check(name),
-    onChange: () => {
-      if (errors[name]) check(name)
-      setMissing((['nome', 'email'] as const).filter(errorOf).length)
-    },
   })
+
+  function checkOnBlur({ target }: FocusEvent<HTMLInputElement>) {
+    if (target.value) check(target.name as Required)
+  }
+
+  function checkOnChange({ target }: ChangeEvent<HTMLInputElement>) {
+    const name = target.name as Required
+    if (errors[name]) check(name)
+    setMissing((['nome', 'email'] as const).filter(errorOf).length)
+  }
 
   function reset() {
     form.current!.reset()
@@ -167,7 +174,13 @@ export function Contact() {
           </p>
           <div className="line-item">
             <label htmlFor="nome">Nome</label>
-            <input {...required('nome')} autoComplete="name" placeholder="Nome e cognome" />
+            <input
+              {...required('nome')}
+              onBlur={checkOnBlur}
+              onChange={checkOnChange}
+              autoComplete="name"
+              placeholder="Nome e cognome"
+            />
             <p className="issue" id="nome-errore" aria-live="polite">
               {errors.nome}
             </p>
@@ -176,6 +189,8 @@ export function Contact() {
             <label htmlFor="email">Email</label>
             <input
               {...required('email')}
+              onBlur={checkOnBlur}
+              onChange={checkOnChange}
               type="email"
               autoComplete="email"
               placeholder="nome@azienda.it"
