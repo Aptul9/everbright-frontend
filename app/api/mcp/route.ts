@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server'
-import { servicesData, projectsData, valuesData } from '@/lib/data'
-import { COMPANY, CLIENTS } from '@/lib/company'
+import { modelsData, servicesData } from '@/lib/data'
+import { CLIENTS, COMPANY, CONTACT_EMAIL } from '@/lib/company'
 import { SITE_URL } from '@/lib/site'
 
 // Minimal, dependency-free Model Context Protocol server over the Streamable HTTP transport.
@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 const PROTOCOL_VERSION = '2025-06-18'
-const SERVER_INFO = { name: 'everbright', title: 'Everbright', version: '1.0.0' }
+const SERVER_INFO = { name: 'everbright', title: 'Everbright', version: '2.0.0' }
 
 const EMPTY_INPUT = { type: 'object', properties: {}, additionalProperties: false } as const
 
@@ -25,41 +25,17 @@ const TOOLS: Tool[] = [
   {
     name: 'list_services',
     description:
-      'Elenco dei servizi IT offerti da Everbright (sviluppo software, cloud & infrastruttura, cyber security, IT help desk).',
+      'Elenco dei servizi IT offerti da Everbright (sviluppo software, intelligenza artificiale, dati, cloud, sicurezza, help desk).',
     inputSchema: EMPTY_INPUT,
     handler: () =>
-      servicesData.map((s) => ({
-        title: s.title,
-        category: s.category,
-        description: s.description,
-        overview: s.details.overview,
-        features: s.details.features,
-        benefits: s.details.benefits,
-        techStack: s.details.techStack,
-      })),
+      servicesData.map(({ title, description, stack }) => ({ title, description, stack })),
   },
   {
-    name: 'list_projects',
+    name: 'list_engagement_models',
     description:
-      'Case study e progetti realizzati da Everbright (FinTech Hub, HealthConnect, SafeGrid, SmartLogistics).',
+      'Modi di lavorare con Everbright: progetto, team dedicato, professionisti nel team del cliente, gestione di sistemi.',
     inputSchema: EMPTY_INPUT,
-    handler: () =>
-      projectsData.map((p) => ({
-        title: p.title,
-        category: p.category,
-        description: p.description,
-        situation: p.details.situation,
-        action: p.details.action,
-        result: p.details.result,
-        techStack: p.details.techStack,
-      })),
-  },
-  {
-    name: 'list_values',
-    description: 'Mission, vision, valori e obiettivi di Everbright.',
-    inputSchema: EMPTY_INPUT,
-    handler: () =>
-      valuesData.map((v) => ({ title: v.title, description: v.description, details: v.details })),
+    handler: () => modelsData.map(({ title, description }) => ({ title, description })),
   },
   {
     name: 'list_clients',
@@ -72,7 +48,12 @@ const TOOLS: Tool[] = [
     description:
       'Dati societari e contatti di Everbright: ragione sociale, sede legale, P.IVA, REA e sito web.',
     inputSchema: EMPTY_INPUT,
-    handler: () => ({ ...COMPANY, website: SITE_URL, contact: `${SITE_URL}/` }),
+    handler: () => ({
+      ...COMPANY,
+      website: SITE_URL,
+      email: CONTACT_EMAIL,
+      contact: `${SITE_URL}/#contatti`,
+    }),
   },
 ]
 

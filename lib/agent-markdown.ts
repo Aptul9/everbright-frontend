@@ -1,6 +1,6 @@
-import { servicesData, projectsData, valuesData } from './data'
+import { HEADLINE, LEAD, modelsData, servicesData } from './data'
 import { SITE_URL } from './site'
-import { COMPANY, CLIENTS } from './company'
+import { CLIENTS, COMPANY, CONTACT_EMAIL } from './company'
 
 // Rough token estimate (~4 chars/token), used for the x-markdown-tokens response header.
 export function estimateTokens(text: string): number {
@@ -14,20 +14,16 @@ export function buildHomepageMarkdown(): string {
 
   s.push('---')
   s.push('title: "Everbright: Illumina il tuo business"')
-  s.push(
-    'description: "Everbright S.R.L.S., servizi IT: sviluppo software, cloud, cyber security e IT help desk per aziende."'
-  )
+  s.push(`description: "${HEADLINE}"`)
   s.push(`url: ${SITE_URL}/`)
   s.push('lang: it')
   s.push('---')
   s.push('')
   s.push('# Everbright')
   s.push('')
-  s.push('**Illumina il tuo business.**')
+  s.push(`**${HEADLINE}**`)
   s.push('')
-  s.push(
-    'In Everbright trasformiamo la potenza del cambiamento in valore reale. Strategie innovative per aziende che guardano al futuro. Non siamo solo consulenti, siamo architetti del cambiamento digitale: aiutiamo le aziende a superare i confini del possibile con soluzioni eleganti e scalabili.'
-  )
+  s.push(LEAD)
   s.push('')
 
   s.push('## Servizi')
@@ -35,48 +31,22 @@ export function buildHomepageMarkdown(): string {
   for (const svc of servicesData) {
     s.push(`### ${svc.title}`)
     s.push('')
-    s.push(`**${svc.category}.** ${svc.description}`)
+    s.push(svc.description)
     s.push('')
-    s.push(svc.details.overview)
-    s.push('')
-    s.push('**Cosa offriamo:**')
-    for (const f of svc.details.features) s.push(`- ${f}`)
-    s.push('')
-    s.push('**Benefici:**')
-    for (const b of svc.details.benefits) s.push(`- ${b}`)
-    s.push('')
-    s.push(`**Stack:** ${svc.details.techStack.join(', ')}`)
+    s.push(`**Stack:** ${svc.stack.join(', ')}`)
     s.push('')
   }
 
-  s.push('## Progetti')
+  s.push('## Come lavoriamo')
   s.push('')
-  for (const p of projectsData) {
-    s.push(`### ${p.title}`)
+  for (const model of modelsData) {
+    s.push(`### ${model.title}`)
     s.push('')
-    s.push(`**${p.category}.** ${p.description}`)
-    s.push('')
-    s.push(`- **Situazione:** ${p.details.situation}`)
-    s.push(`- **Azione:** ${p.details.action}`)
-    s.push(`- **Risultato:** ${p.details.result}`)
-    s.push(`- **Stack:** ${p.details.techStack.join(', ')}`)
-    s.push('')
-  }
-
-  s.push('## Chi siamo')
-  s.push('')
-  for (const v of valuesData) {
-    s.push(`### ${v.title}`)
-    s.push('')
-    s.push(v.description)
-    s.push('')
-    s.push(v.details)
+    s.push(model.description)
     s.push('')
   }
 
   s.push('## Clienti')
-  s.push('')
-  s.push('Brand e aziende che hanno scelto la nostra esperienza:')
   s.push('')
   for (const c of CLIENTS) s.push(`- ${c}`)
   s.push('')
@@ -87,7 +57,7 @@ export function buildHomepageMarkdown(): string {
   s.push(`- **Sede legale:** ${COMPANY.address}`)
   s.push(`- **P.IVA:** ${COMPANY.vat}`)
   s.push(`- **REA:** ${COMPANY.rea}`)
-  s.push(`- **Contatti:** modulo di contatto su ${SITE_URL}/`)
+  s.push(`- **Contatti:** ${CONTACT_EMAIL} oppure modulo su ${SITE_URL}/#contatti`)
   s.push('')
 
   return s.join('\n')
@@ -99,18 +69,14 @@ export function buildLlmsTxt(): string {
 
   s.push('# Everbright')
   s.push('')
-  s.push(
-    '> Everbright S.R.L.S., società italiana di servizi IT ("Illumina il tuo business"): sviluppo software su misura, cloud e infrastruttura, cyber security e IT help desk per aziende.'
-  )
+  s.push(`> ${COMPANY.legalName}, società italiana di servizi IT. ${HEADLINE}`)
   s.push('')
-  s.push(
-    'Architetti del cambiamento digitale con sede a Belvedere Marittimo (CS), Italia. Trasformiamo la potenza del cambiamento in valore reale con soluzioni scalabili.'
-  )
+  s.push(LEAD)
   s.push('')
 
   s.push('## Servizi')
   for (const svc of servicesData) {
-    s.push(`- [${svc.title}](${SITE_URL}/#servizi): ${svc.description}`)
+    s.push(`- [${svc.title}](${SITE_URL}/#s-${svc.id}): ${svc.description}`)
   }
   s.push('')
 
@@ -119,16 +85,16 @@ export function buildLlmsTxt(): string {
     `- [Homepage in Markdown](${SITE_URL}/): versione markdown completa, richiedibile con header \`Accept: text/markdown\``
   )
   s.push(
-    `- [Progetti](${SITE_URL}/#progetti): case study FinTech Hub, HealthConnect, SafeGrid, SmartLogistics`
+    `- [Come lavoriamo](${SITE_URL}/#collaborazione): progetto, team dedicato, professionisti, gestione di sistemi`
   )
-  s.push(`- [Chi siamo](${SITE_URL}/#values): mission, vision, valori e obiettivi`)
   s.push(
     `- [Clienti](${SITE_URL}/#clienti): PwC, KPMG, Sky, UniCredit, European Central Bank e altri`
   )
   s.push('')
 
   s.push('## Contatti')
-  s.push(`- Modulo di contatto: ${SITE_URL}/`)
+  s.push(`- Email: ${CONTACT_EMAIL}`)
+  s.push(`- Modulo di contatto: ${SITE_URL}/#contatti`)
   s.push('- Sede legale: Via Castromurro 39, 87021 Belvedere Marittimo (CS), Italia')
   s.push('- P.IVA 03943760789')
   s.push('')

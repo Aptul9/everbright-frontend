@@ -11,10 +11,10 @@ export function GET() {
     serverInfo: {
       name: 'everbright',
       title: 'Everbright',
-      version: '1.0.0',
+      version: '2.0.0',
     },
     description:
-      'Read-only MCP server exposing Everbright services, projects, values, clients and company/contact information.',
+      'Read-only MCP server exposing Everbright services, ways of working, clients and company/contact information.',
     transport: {
       type: 'streamable-http',
       url: `${SITE_URL}/api/mcp`,

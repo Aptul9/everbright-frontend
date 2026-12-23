@@ -8,6 +8,8 @@ export const COMPANY = {
   rea: 'CS-267446',
 } as const
 
+export const CONTACT_EMAIL = 'commerciale@everbright.it'
+
 // Client names shown in the Clients carousel (components/clients/Clients.tsx).
 export const CLIENTS = [
   'PwC',
