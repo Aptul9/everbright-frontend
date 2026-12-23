@@ -13,7 +13,9 @@ type WebMCPTool = {
   name: string
   description: string
   inputSchema: Record<string, unknown>
-  execute: (args?: Record<string, unknown>) => Promise<{ content: Array<{ type: string; text: string }> }>
+  execute: (
+    args?: Record<string, unknown>
+  ) => Promise<{ content: Array<{ type: string; text: string }> }>
 }
 
 interface ModelContext {
@@ -40,8 +42,8 @@ export function WebMCP() {
             JSON.stringify(
               servicesData.map((s) => ({
                 title: s.title,
-                category: s.category,
                 description: s.description,
+                stack: s.stack,
               })),
               null,
               2
@@ -57,13 +59,13 @@ export function WebMCP() {
       {
         name: 'everbright_navigate',
         description:
-          'Scorre la homepage fino a una sezione: servizi, progetti, values, clienti o azienda.',
+          'Scorre la homepage fino a una sezione: servizi, clienti, collaborazione o contatti.',
         inputSchema: {
           type: 'object',
           properties: {
             section: {
               type: 'string',
-              enum: ['servizi', 'progetti', 'values', 'clienti', 'azienda'],
+              enum: ['servizi', 'clienti', 'collaborazione', 'contatti'],
             },
           },
           required: ['section'],
@@ -81,7 +83,7 @@ export function WebMCP() {
         description: 'Apre il modulo di contatto di Everbright.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
-          window.dispatchEvent(new CustomEvent('everbright:open-contact'))
+          document.getElementById('contatti')?.scrollIntoView({ behavior: 'smooth' })
           return textResult('Contact form opened')
         },
       },

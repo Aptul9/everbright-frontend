@@ -31,7 +31,7 @@ export async function GET() {
       name: 'everbright-homepage',
       type: 'text/markdown',
       description:
-        'Homepage completa di Everbright in Markdown: servizi, progetti, valori, clienti e azienda.',
+        'Homepage completa di Everbright in Markdown: servizi, modi di lavorare, clienti e azienda.',
       url: `${SITE_URL}/`,
       sha256: await sha256Hex(homepage),
     },

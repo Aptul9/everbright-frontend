@@ -1,25 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
-import { Navbar } from '@/components/navbar/Navbar'
-import { ThaiProvider } from '@/lib/thai-context'
-import { LangUpdater } from '@/components/LangUpdater'
-import { WebMCP } from '@/components/agent/WebMCP'
 import { SITE_URL } from '@/lib/site'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+const monaSans = localFont({
+  src: './fonts/mona-sans-wdth-latin.woff2',
+  variable: '--font-mona',
+  weight: '200 900',
+  declarations: [{ prop: 'font-stretch', value: '75% 125%' }],
 })
 
 const TITLE = 'Everbright: Illumina il tuo business'
@@ -34,7 +22,7 @@ const SHARE_DESCRIPTION = 'Trasformiamo processi manuali in software e automazio
 
 // Icons come from app/icon.png, app/favicon.ico and app/apple-icon.png, all square canvases so
 // browsers stop letterboxing them. The tab icons hold the full mark on its dark ground, masked to a
-// circle: /logo-icon.png fades to white at the highlights, so on a transparent ground it used to
+// circle: the bare mark fades to white at the highlights, so on a transparent ground it used to
 // vanish against a white tab and against the Google result row, and the dark disc is what carries
 // it on light and dark alike. apple-icon keeps the plain square, since iOS applies its own mask.
 // Next hashes every URL, which is what evicts the old favicon from the caches.
@@ -43,10 +31,10 @@ const SHARE_DESCRIPTION = 'Trasformiamo processi manuali in software e automazio
 // og:image, og:image:width/height/type and og:image:alt tags from those files, resolving the URL
 // against metadataBase. Without a card, scrapers fall back to the apple-touch-icon, which is a
 // transparent PNG and renders as a logo on a white sheet.
-// The site is dark only: scrollbars, form controls and the first paint follow it.
+// Scrollbars and the first paint are dark, the light panels set their own color-scheme.
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#000000',
+  themeColor: '#14191d',
 }
 
 export const metadata: Metadata = {
@@ -77,23 +65,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="it" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased bg-background text-foreground`}
-      >
-        <ThaiProvider>
-          <LangUpdater />
-          <WebMCP />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:px-4 focus:py-2 focus:bg-cyan-400 focus:text-black focus:rounded-lg focus:font-bold focus:text-sm"
-          >
-            Vai al contenuto principale
-          </a>
-          <Navbar />
-          {children}
-        </ThaiProvider>
-      </body>
+    <html lang="it" className={monaSans.variable} data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   )
 }
